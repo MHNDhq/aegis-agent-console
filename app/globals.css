@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14110d;
+  --color-ink2: #1a1611;
+  --color-panel: #1d1813;
+  --color-panel2: #221c16;
+  --color-hair: #322a21;
+  --color-hair2: #3d3327;
+  --color-fog: #ece5d8;
+  --color-fog2: #c8bfae;
+  --color-mute: #8b8173;
+  --color-faint: #645b4f;
+
+  --color-clay: #d97757;
+  --color-clay-dim: #b25f44;
+  --color-gold: #e3b23c;
+  --color-teal: #56b6a4;
+  --color-blue: #6aa6e6;
+  --color-orchid: #c58fe0;
+  --color-violet: #9a8cff;
+  --color-green: #82b366;
+  --color-red: #e0685f;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-ink);
+  color: var(--color-fog);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 460px at 78% -8%, rgba(217, 119, 87, 0.1), transparent 60%),
+    radial-gradient(900px 400px at 8% -12%, rgba(154, 140, 255, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* faint dotted grid texture for panels */
+.tex-grid {
+  background-image: radial-gradient(rgba(140, 120, 90, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hair {
+  border-color: var(--color-hair);
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--color-panel) 0%, var(--color-ink2) 100%);
+  border: 1px solid var(--color-hair);
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hair2);
+  color: var(--color-fog2);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+.glow-clay {
+  box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.5), 0 18px 60px -12px rgba(217, 119, 87, 0.4);
+}
+
+/* event row entrance */
+.ev-row {
+  animation: evin 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes evin {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* primitive check tick */
+.tick-in {
+  animation: tickin 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes tickin {
+  from { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.modal-in {
+  animation: modalin 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes modalin {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-hair2);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+a {
+  color: var(--color-clay);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.16), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build",
+  "functions": {
+    "app/api/agent/route.ts": { "maxDuration": 300 },
+    "app/api/health/route.ts": { "maxDuration": 10 }
+  }
+}
